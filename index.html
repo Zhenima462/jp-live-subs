@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Live Japanese-to-Simplified-Chinese captions for audio playing in another browser tab, using the xAI API."
+    />
+    <title>jp-live-subs</title>
+    <link rel="icon" href="%BASE_URL%favicon.svg" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <p class="eyebrow"><span class="led" aria-hidden="true"></span> jp-live-subs</p>
+          <h1 data-i18n="title"></h1>
+          <p class="tagline" data-i18n="tagline"></p>
+        </div>
+        <div class="lang" id="lang-group" role="group">
+          <button type="button" id="lang-zh" aria-pressed="true">中文</button>
+          <button type="button" id="lang-en" aria-pressed="false">EN</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <form class="panel" id="settings" autocomplete="off">
+          <label class="field">
+            <span data-i18n="keyLabel"></span>
+            <input id="api-key" type="password" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="row">
+            <button type="button" id="save-key" data-i18n="save"></button>
+            <button type="button" id="forget-key" data-i18n="forget"></button>
+          </div>
+          <p class="key-state" id="key-state"></p>
+
+          <label class="field">
+            <span class="slider-row"><span data-i18n="chunk"></span><span id="chunk-out"></span></span>
+            <input id="chunk" type="range" min="2" max="8" step="0.5" value="4" />
+          </label>
+          <label class="field">
+            <span class="slider-row"><span data-i18n="overlap"></span><span id="overlap-out"></span></span>
+            <input id="overlap" type="range" min="0.2" max="1.5" step="0.1" value="0.6" />
+          </label>
+          <label class="check">
+            <input id="show-ja" type="checkbox" checked />
+            <span data-i18n="showJa"></span>
+          </label>
+
+          <div class="actions">
+            <button type="button" id="start" data-i18n="start"></button>
+            <button type="button" id="stop" data-i18n="stop" disabled></button>
+            <button type="button" id="pip" data-i18n="pip" disabled></button>
+          </div>
+          <p class="hint" id="pip-unsupported" hidden data-i18n="pipUnsupported"></p>
+
+          <p class="status" id="status" data-state="idle" role="status">
+            <i class="dot" aria-hidden="true"></i>
+            <span id="status-text"></span>
+          </p>
+          <div class="meter" id="meter"><span id="level"></span></div>
+          <p class="meter-label" data-i18n="level"></p>
+          <p class="error" id="error" hidden role="alert"></p>
+          <p class="notice" id="notice" hidden role="status"></p>
+        </form>
+
+        <div class="stage-wrap" id="stage-wrap">
+          <p class="pip-note" id="pip-note" hidden data-i18n="pipParked"></p>
+          <section class="stage" id="caption-root" aria-live="polite">
+            <div class="stage-bar">
+              <button type="button" id="clear" data-i18n="clear"></button>
+            </div>
+            <div class="stage-body">
+              <div id="history"></div>
+              <div class="current" id="current" hidden>
+                <p class="zh" id="current-zh"></p>
+                <p class="ja" id="current-ja"></p>
+              </div>
+              <p class="placeholder" id="placeholder" data-i18n="empty"></p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p data-i18n="footerPrivacy"></p>
+        <p data-i18n="footerCredit"></p>
+      </footer>
+    </div>
+    <video id="keep-alive" muted playsinline></video>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
