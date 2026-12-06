@@ -1,0 +1,101 @@
+export const messages = {
+  zh: {
+    title: "日语实时字幕",
+    tagline: "在另一个标签页播放日语，这里滚动显示简体中文。不用安装软件。",
+    keyLabel: "xAI API 密钥",
+    keyPlaceholder: "粘贴密钥",
+    save: "保存",
+    forget: "清除",
+    keyStored: "密钥只留在这台浏览器里",
+    keyMissing: "还没有密钥",
+    saved: "已保存在本地",
+    forgotten: "已清除",
+    chunk: "片段长度",
+    overlap: "重叠",
+    seconds: "秒",
+    showJa: "显示日语原文",
+    start: "开始",
+    stop: "停止",
+    pip: "浮动字幕",
+    pipClose: "收回字幕",
+    pipUnsupported: "这个浏览器不能把字幕浮到别的窗口上，字幕会留在本页。",
+    pipParked: "字幕在浮动窗口里。",
+    clear: "清屏",
+    level: "音量",
+    idle: "未开始。字幕会在按下开始之后出现。",
+    needKey: "先填入 xAI API 密钥。",
+    requesting: "请选择正在播放的标签页，并打开「分享标签页音频」。",
+    cancelled: "已取消选择。",
+    noAudio: "没有收到音频。请重新开始，并勾选分享标签页音频。",
+    live: "正在听",
+    working: "正在识别并翻译",
+    stopped: "已停止",
+    ended: "标签页已停止分享。",
+    waiting: "在听。第一句大约要几秒。",
+    empty: "字幕会显示在这里",
+    dropped: "处理慢了，跳过了一小段。",
+    err401: "密钥被拒绝。请核对 xAI 控制台里的 API 密钥。",
+    errNetwork: "连不上 api.x.ai。请检查网络后再试。",
+    errGeneric: "请求失败",
+    footerPrivacy: "音频和文字只发往 api.x.ai。密钥存在 localStorage，不会进仓库。",
+    footerCredit: "用 Grok 搭建（xAI API，由 Grok Build 完成）。",
+    langLabel: "语言",
+  },
+  en: {
+    title: "Live Japanese captions",
+    tagline: "Play Japanese in another tab. Simplified Chinese scrolls here. Nothing to install.",
+    keyLabel: "xAI API key",
+    keyPlaceholder: "Paste key",
+    save: "Save",
+    forget: "Clear",
+    keyStored: "The key stays in this browser",
+    keyMissing: "No key yet",
+    saved: "Saved on this browser",
+    forgotten: "Cleared",
+    chunk: "Chunk",
+    overlap: "Overlap",
+    seconds: "s",
+    showJa: "Show original Japanese",
+    start: "Start",
+    stop: "Stop",
+    pip: "Float captions",
+    pipClose: "Dock captions",
+    pipUnsupported: "This browser cannot float a caption window. Captions stay on this page.",
+    pipParked: "Captions are in the floating window.",
+    clear: "Clear",
+    level: "Level",
+    idle: "Idle. Captions stay off until you press Start.",
+    needKey: "Add an xAI API key first.",
+    requesting: "Pick the tab that is playing, and turn on Share tab audio.",
+    cancelled: "Tab selection cancelled.",
+    noAudio: "No audio arrived. Start again and check Share tab audio.",
+    live: "Listening",
+    working: "Transcribing and translating",
+    stopped: "Stopped",
+    ended: "The tab stopped sharing.",
+    waiting: "Listening. The first line takes a few seconds.",
+    empty: "Captions show up here",
+    dropped: "Fell behind and skipped a short piece.",
+    err401: "The key was rejected. Check the API key in the xAI console.",
+    errNetwork: "Could not reach api.x.ai. Check the network and try again.",
+    errGeneric: "Request failed",
+    footerPrivacy: "Audio and text go only to api.x.ai. The key lives in localStorage and is never committed.",
+    footerCredit: "Built with Grok (the xAI API, made with Grok Build).",
+    langLabel: "Language",
+  },
+};
+
+let current = "zh";
+
+export function getLang() {
+  return current;
+}
+
+export function setLang(lang) {
+  current = lang === "en" ? "en" : "zh";
+  return current;
+}
+
+export function t(key) {
+  return messages[current][key] ?? messages.zh[key] ?? key;
+}
